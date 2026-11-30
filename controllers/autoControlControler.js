@@ -250,7 +250,7 @@ const jobCount = result[0]?.count || 0;
     <div style="text-align:center;border-top:2px solid #17365D;padding-top:16px;margin-top:24px;">
       <p style="margin:4px 0;font-size:13px;">If you have any concerns for how your job needs to be set up, please call Carson Speer (706) 581-4465 or Salvador Gonzalez (706) 659-5468.</p>
       <p style="margin:4px 0;font-weight:bold;">Traffic &amp; Barrier Solutions, LLC</p>
-      <p style="margin:4px 0;">1995 Dews Pond Rd SE, Calhoun, GA 30701 &nbsp;|&nbsp; (706) 263-0175</p>
+      <p style="margin:4px 0;">723 N Wall St, Calhoun, GA 30701 &nbsp;|&nbsp; (706) 263-0175</p>
       <p style="margin:4px 0;"><a href="http://www.trafficbarriersolutions.com">www.trafficbarriersolutions.com</a></p>
     </div>
   </div>
