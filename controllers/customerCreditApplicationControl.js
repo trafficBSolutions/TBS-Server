@@ -164,4 +164,14 @@ const submitCustomerCreditApplication = async (req, res) => {
   }
 };
 
-module.exports = { submitCustomerCreditApplication };
+const getCustomerCreditApplications = async (req, res) => {
+  try {
+    const apps = await CustomerCreditApplication.find().sort({ submittedAt: -1 });
+    res.json(apps);
+  } catch (error) {
+    console.error('Error fetching credit applications:', error);
+    res.status(500).json({ error: 'Internal Server Error' });
+  }
+};
+
+module.exports = { submitCustomerCreditApplication, getCustomerCreditApplications };
