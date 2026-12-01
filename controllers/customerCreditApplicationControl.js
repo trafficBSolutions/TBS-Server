@@ -150,12 +150,13 @@ const submitCustomerCreditApplication = async (req, res) => {
     transporter7.sendMail({
       from: `Traffic & Barrier Solutions LLC <${apEmail}>`,
       to: toEmail,
+      cc: ['tbsolutions9@gmail.com', 'tbsolutions1995@gmail.com', 'tbsolutions1999@gmail.com'],
       subject: 'Your TBS Credit Application Has Been Received',
       html: confirmationHtml,
-    }, (err, info) => {
+    }), (err, info) => {
       if (err) console.error('Confirmation email error:', err);
       else console.log('Confirmation email sent:', info.response);
-    });
+    };
 
     res.status(201).json({ message: 'Application submitted successfully.', application: newApp });
   } catch (error) {
