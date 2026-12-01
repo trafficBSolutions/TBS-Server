@@ -2,8 +2,6 @@ const CustomerCreditApplication = require('../models/customerCreditApplication')
 const { transporter7 } = require('../utils/emailConfig');
 
 const apEmail = 'trafficandbarriersolutions.ap@gmail.com';
-const bcc1    = 'tbsolutions1995@gmail.com';
-const bcc2    = 'tbsolutions1999@gmail.com';
 
 const row = (label, value) =>
   `<tr><td style="padding:6px 10px;border:1px solid #ddd;font-weight:bold;width:40%;">${label}</td><td style="padding:6px 10px;border:1px solid #ddd;">${value || '—'}</td></tr>`;
@@ -139,7 +137,6 @@ const submitCustomerCreditApplication = async (req, res) => {
     transporter7.sendMail({
       from: `Traffic & Barrier Solutions LLC <${apEmail}>`,
       to: apEmail,
-      bcc: [{ address: bcc1 }, { address: bcc2 }],
       subject: `NEW CUSTOMER & CREDIT APPLICATION — ${companyName}`,
       html: internalHtml,
     }, (err, info) => {
