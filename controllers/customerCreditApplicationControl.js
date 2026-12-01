@@ -23,7 +23,6 @@ const submitCustomerCreditApplication = async (req, res) => {
       references,
       paymentMethod,
       bankName, accountHolderName, abaRouting, accountNumber, accountType, bankContact,
-      w9Attached,
       authorizedRepName, authorizedRepTitle
     } = req.body;
 
@@ -34,7 +33,8 @@ const submitCustomerCreditApplication = async (req, res) => {
       return res.status(400).json({ error: 'Invalid company email address.' });
     }
 
-    const refs = Array.isArray(references) ? references : [{}, {}, {}];
+    const refs = Array.isArray(references) ? references : (typeof references === 'string' ? JSON.parse(references) : [{}, {}, {}]);
+    const w9Attached = !!(req.file);
 
     const newApp = await CustomerCreditApplication.create({
       companyName, dba, address, city, state, zip,
@@ -45,7 +45,7 @@ const submitCustomerCreditApplication = async (req, res) => {
       references: refs,
       paymentMethod,
       bankName, accountHolderName, abaRouting, accountNumber, accountType, bankContact,
-      w9Attached: !!w9Attached,
+      w9Attached: w9Attached,
       authorizedRepName, authorizedRepTitle
     });
 
@@ -101,7 +101,7 @@ const submitCustomerCreditApplication = async (req, res) => {
       row('Bank Contact', bankContact)
     )}` : ''}
     ${section('06 — Documentation')}
-    ${table(row('W-9 Attached', w9Attached ? 'Yes' : 'No'))}
+    ${table(row('W-9 Attached', w9Attached ? 'Yes — file attached to confirmation email' : 'No — to be sent separately'))}
     ${section('07 — Authorized Representative')}
     ${table(
       row('Name', authorizedRepName) +
@@ -134,6 +134,12 @@ const submitCustomerCreditApplication = async (req, res) => {
 
     const toEmail = invoiceEmail || companyEmail;
 
+    const w9Attachment = req.file ? [{
+      filename: req.file.originalname || 'W9.pdf',
+      content: req.file.buffer,
+      contentType: req.file.mimetype,
+    }] : [];
+
     transporter7.sendMail({
       from: `Traffic & Barrier Solutions LLC <${apEmail}>`,
       to: apEmail,
@@ -150,6 +156,7 @@ const submitCustomerCreditApplication = async (req, res) => {
       cc: ['tbsolutions9@gmail.com', 'tbsolutions1995@gmail.com', 'tbsolutions1999@gmail.com'],
       subject: 'Your TBS Credit Application Has Been Received',
       html: confirmationHtml,
+      attachments: w9Attachment,
     }), (err, info) => {
       if (err) console.error('Confirmation email error:', err);
       else console.log('Confirmation email sent:', info.response);
