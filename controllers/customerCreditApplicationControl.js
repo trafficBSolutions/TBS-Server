@@ -1,5 +1,6 @@
 const CustomerCreditApplication = require('../models/customerCreditApplication');
 const { transporter7 } = require('../utils/emailConfig');
+const https = require('https');
 
 const apEmail = 'trafficandbarriersolutions.ap@gmail.com';
 
@@ -14,6 +15,21 @@ const table = (rows) =>
 
 const submitCustomerCreditApplication = async (req, res) => {
   try {
+    const recaptchaToken = req.body.recaptchaToken;
+    if (!recaptchaToken) return res.status(400).json({ error: 'reCAPTCHA token missing.' });
+
+    // Verify with Google
+    const secret = process.env.RECAPTCHA_SECRET_KEY;
+    const verifyUrl = `https://www.google.com/recaptcha/api/siteverify?secret=${secret}&response=${recaptchaToken}`;
+    const captchaResult = await new Promise((resolve, reject) => {
+      https.get(verifyUrl, (r) => {
+        let data = '';
+        r.on('data', chunk => data += chunk);
+        r.on('end', () => resolve(JSON.parse(data)));
+      }).on('error', reject);
+    });
+    if (!captchaResult.success) return res.status(400).json({ error: 'reCAPTCHA verification failed.' });
+
     const {
       companyName, dba, address, city, state, zip,
       mainPhone, companyEmail, primaryContact, primaryContactTitle,
