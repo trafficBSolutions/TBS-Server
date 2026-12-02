@@ -31,10 +31,16 @@ router.post('/login', async (req, res) => {
   try {
     const { email, password } = req.body || {};
     const emp = await Employee.findOne({ email: email?.toLowerCase().trim(), active: true });
-    if (!emp) return res.status(401).json({ message: 'Invalid credentials' });
+    if (!emp) {
+      console.log('Login failed: no active employee found for email:', email?.toLowerCase().trim());
+      return res.status(401).json({ message: 'Invalid credentials' });
+    }
 
     const ok = await bcrypt.compare(password, emp.passwordHash);
-    if (!ok) return res.status(401).json({ message: 'Invalid credentials' });
+    if (!ok) {
+      console.log('Login failed: wrong password for:', emp.email);
+      return res.status(401).json({ message: 'Invalid credentials' });
+    }
 
     const payload = { id: emp._id, email: emp.email, role: 'employee', name: `${emp.firstName} ${emp.lastName}` };
     console.log('Creating JWT with payload:', payload);
@@ -66,7 +72,6 @@ router.post('/login', async (req, res) => {
     return res.status(500).json({ message: 'Server error' });
   }
 });
-// routes/employeeAuth.js
 router.post('/logout', (req, res) => {
   res.clearCookie('empToken', { path: '/' });
   res.clearCookie('token', { path: '/' }); // legacy/admin
