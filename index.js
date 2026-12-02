@@ -139,4 +139,5 @@ const PORT = process.env.PORT || 8000;
 
 app.listen(PORT, '0.0.0.0', () => {
   console.log(`🚀 Server is running on port ${PORT}`);
+  console.log('JWT_SECRET set:', !!process.env.JWT_SECRET);
 });
