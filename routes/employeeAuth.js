@@ -30,7 +30,7 @@ router.post('/register', async (req, res) => {
 router.post('/login', async (req, res) => {
   try {
     const { email, password } = req.body || {};
-    const emp = await Employee.findOne({ email, active: true });
+    const emp = await Employee.findOne({ email: email?.toLowerCase().trim(), active: true });
     if (!emp) return res.status(401).json({ message: 'Invalid credentials' });
 
     const ok = await bcrypt.compare(password, emp.passwordHash);
