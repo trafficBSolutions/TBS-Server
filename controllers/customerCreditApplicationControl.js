@@ -174,10 +174,20 @@ const submitCustomerCreditApplication = async (req, res) => {
       to: apEmail,
       subject: `NEW CUSTOMER & CREDIT APPLICATION — ${companyName}`,
       html: internalHtml,
-      attachments: [pdfAttachment],
     }, (err, info) => {
       if (err) console.error('Internal email error:', err);
       else console.log('Internal email sent:', info.response);
+    });
+
+    transporter7.sendMail({
+      from: `Traffic & Barrier Solutions LLC <${apEmail}>`,
+      to: apEmail,
+      subject: `[CONFIDENTIAL] Credit Application PDF — ${companyName}`,
+      html: `<p style="font-family:Arial,sans-serif;font-size:13px;">Confidential full application PDF for <strong>${companyName}</strong>. Do not forward externally.</p>`,
+      attachments: [pdfAttachment],
+    }, (err, info) => {
+      if (err) console.error('PDF email error:', err);
+      else console.log('PDF email sent:', info.response);
     });
 
     transporter7.sendMail({
@@ -186,7 +196,7 @@ const submitCustomerCreditApplication = async (req, res) => {
       cc: ['tbsolutions9@gmail.com', 'tbsolutions1995@gmail.com', 'tbsolutions1999@gmail.com'],
       subject: 'Your TBS Credit Application Has Been Received',
       html: confirmationHtml,
-      attachments: [...w9Attachment, pdfAttachment],
+      attachments: w9Attachment,
     }, (err, info) => {
       if (err) console.error('Confirmation email error:', err);
       else console.log('Confirmation email sent:', info.response);
