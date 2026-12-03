@@ -1,6 +1,16 @@
 const CustomerCreditApplication = require('../models/customerCreditApplication');
 const { transporter7 } = require('../utils/emailConfig');
 const https = require('https');
+const puppeteer = require('puppeteer');
+
+const generatePdf = async (html) => {
+  const browser = await puppeteer.launch({ args: ['--no-sandbox', '--disable-setuid-sandbox'] });
+  const page = await browser.newPage();
+  await page.setContent(html, { waitUntil: 'networkidle0' });
+  const buffer = await page.pdf({ format: 'A4', printBackground: true, margin: { top: '20px', bottom: '20px', left: '20px', right: '20px' } });
+  await browser.close();
+  return buffer;
+};
 
 const apEmail = 'trafficandbarriersolutions.ap@gmail.com';
 
@@ -150,6 +160,9 @@ const submitCustomerCreditApplication = async (req, res) => {
 
     const toEmail = invoiceEmail || companyEmail;
 
+    const pdfBuffer = await generatePdf(internalHtml);
+    const pdfAttachment = { filename: `CreditApplication_${companyName}.pdf`, content: pdfBuffer, contentType: 'application/pdf' };
+
     const w9Attachment = req.file ? [{
       filename: req.file.originalname || 'W9.pdf',
       content: req.file.buffer,
@@ -161,6 +174,7 @@ const submitCustomerCreditApplication = async (req, res) => {
       to: apEmail,
       subject: `NEW CUSTOMER & CREDIT APPLICATION — ${companyName}`,
       html: internalHtml,
+      attachments: [pdfAttachment],
     }, (err, info) => {
       if (err) console.error('Internal email error:', err);
       else console.log('Internal email sent:', info.response);
@@ -172,11 +186,11 @@ const submitCustomerCreditApplication = async (req, res) => {
       cc: ['tbsolutions9@gmail.com', 'tbsolutions1995@gmail.com', 'tbsolutions1999@gmail.com'],
       subject: 'Your TBS Credit Application Has Been Received',
       html: confirmationHtml,
-      attachments: w9Attachment,
-    }), (err, info) => {
+      attachments: [...w9Attachment, pdfAttachment],
+    }, (err, info) => {
       if (err) console.error('Confirmation email error:', err);
       else console.log('Confirmation email sent:', info.response);
-    };
+    });
 
     res.status(201).json({ message: 'Application submitted successfully.', application: newApp });
   } catch (error) {
