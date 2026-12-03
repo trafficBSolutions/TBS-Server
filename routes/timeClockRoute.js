@@ -993,6 +993,11 @@ router.post('/punch', verifyIp, handlePunch);
 router.post('/punch-pin', verifyIp, handlePunch);
 
 
+// GET /timeclock/network-check - Returns 200 if request comes from an allowed shop IP
+router.get('/network-check', verifyIp, (req, res) => {
+  res.json({ allowed: true });
+});
+
 // GET /timeclock/check-ip
 router.get('/check-ip', async (req, res) => {
   const clientIp = getClientIp(req);
