@@ -73,7 +73,7 @@ function renderHandbookHTML(firstName, lastName, signature, assets) {
       <li>Welcome & Company Overview</li>
       <li>Employment Policies</li>
       <li>Work Hours, Attendance & Conduct</li>
-      <li>Safety & Traffic Control Operations</li>
+      <li>Safety & Traffic Control Operations (incl. Flagger Position Safety Protocol)</li>
       <li>Compensation & Benefits</li>
       <li>Discipline & Separation</li>
       <li>Acknowledgment</li>
@@ -167,6 +167,13 @@ function renderHandbookHTML(firstName, lastName, signature, assets) {
     <p>Employees must comply with all applicable traffic laws, regulations, and toll requirements while operating a company-owned or company-leased vehicle. Employees are solely responsible for any traffic violations, citations, fines, tolls, penalties, administrative fees, or other charges incurred during vehicle use, regardless of whether the violation is issued to the employee or the company.</p>
     <p>This includes, but is not limited to, violations related to speeding, parking, red-light cameras, and the use of toll roads or toll lanes without an authorized transponder or proper payment method. Any costs incurred by the company as a result of such violations may be charged back to the employee or deducted from wages where permitted by applicable law.</p>
     <p>Failure to comply with this policy may result in disciplinary action, up to and including termination.</p>
+    <h4>Flagger Position Safety Protocol</h4>
+    <p>Flaggers are responsible for maintaining continuous traffic control at their assigned post for the duration of the job. The following rules apply at all times:</p>
+    <ul>
+      <li><strong>Flaggers must remain at their assigned position for the entire duration of the job.</strong> Leaving a post unattended while the job is active is strictly prohibited and may result in disciplinary action, up to and including termination.</li>
+      <li><strong>Emergency or bathroom breaks:</strong> If a situation arises that requires a flagger to temporarily leave their post (e.g., bathroom break or personal emergency), the flagger must immediately notify a TBS supervisor or a representative of the company TBS is working for, so that a qualified relief person can be sent to cover the position before the flagger steps away. The post must never be left unattended.</li>
+      <li><strong>Company vehicle use:</strong> Flaggers are not authorized to operate a company vehicle unless they are listed on the approved TBS driving list. Operating a company vehicle without being on the driving list is a violation of company policy and may result in disciplinary action, up to and including termination.</li>
+    </ul>
     <h4>Incident Reporting</h4>
     <p>All accidents, injuries, or near-misses must be reported immediately and documented within 24 hours.</p>
     <h4>Work Order Completion & Authorization (Crew Leaders)</h4>
