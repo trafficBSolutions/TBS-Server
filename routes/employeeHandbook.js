@@ -262,7 +262,7 @@ async function generateHandbookPdf(firstName, lastName, signature) {
 
 // Serve the static handbook PDF for preview/download
 router.get('/api/employee-handbook/download', (req, res) => {
-  const pdfPath = path.join(__dirname, '..', 'scripts', 'employee-handbook.pdf');
+  const pdfPath = path.join(__dirname, '..', 'public', 'employee-handbook.pdf');
   if (!fs.existsSync(pdfPath)) return res.status(404).json({ error: 'Handbook PDF not found' });
   res.setHeader('Content-Type', 'application/pdf');
   res.setHeader('Content-Disposition', 'inline; filename="TBS_Employee_Handbook.pdf"');
@@ -334,7 +334,7 @@ router.post('/api/employee-handbook', async (req, res) => {
               </div>
               
               <hr style="margin: 20px 0;">
-              <p style="font-size: 14px;">Traffic & Barrier Solutions, LLC<br>1995 Dews Pond Rd SE, Calhoun, GA 30701<br>Phone: (706) 263-0175<br><a href="http://www.trafficbarriersolutions.com">www.trafficbarriersolutions.com</a></p>
+              <p style="font-size: 14px;">Traffic & Barrier Solutions, LLC<br>P.O. Box 155, Calhoun, GA 30703<br>Phone: (706) 263-0175<br><a href="http://www.trafficbarriersolutions.com">www.trafficbarriersolutions.com</a></p>
             </div>
           </body>
         </html>
