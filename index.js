@@ -103,6 +103,7 @@ app.use('/', require('./routes/complaints'));
  app.use('/employee-complaint-form', complaintsRouter);
 app.use('/employee', employeeAuth);
 app.use('/', employeeHandbook);
+app.use('/', require('./routes/safetyProgramAckRoute'));
 app.use('/tasks', require('./routes/taskRoute'));
 app.use('/signshop-jobs', require('./routes/signShopRoute'));
 app.use('/discipline', require('./routes/disciplineRoute'));
