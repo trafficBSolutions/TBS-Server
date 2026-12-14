@@ -222,21 +222,29 @@ router.post('/api/safety-program-acknowledgment', async (req, res) => {
     const mailOptions = {
       from: 'Traffic & Barrier Solutions LLC <tbsolutions9@gmail.com>',
       to: ['tbsolutions1999@gmail.com'],
-      bcc: [
+      cc: [
         { name: 'Traffic & Barrier Solutions, LLC', address: 'tbsolutions9@gmail.com' },
         { name: 'Carson Speer', address: 'tbsolutions4@gmail.com' },
         { name: 'Bryson Davis', address: 'tbsolutions3@gmail.com' },
         { name: 'Damien Diskey', address: 'tbsolutions14@gmail.com' },
+        { name: 'Dasia Diskey', address: 'materialworx2@gmail.com' }
       ],
       subject: `Safety Program Acknowledgment – ${firstName} ${lastName}`,
       html: `
         <html>
           <body style="margin:0;padding:20px;font-family:Arial,sans-serif;background:#e7e7e7;color:#000;">
             <div style="max-width:600px;margin:auto;background:#fff;padding:20px;border-radius:8px;">
-              <h1 style="text-align:center;background:#efad76;padding:15px;border-radius:6px;">
-                SAFETY &amp; RISK MANAGEMENT PROGRAM – 2027<br/>EMPLOYEE ACKNOWLEDGMENT
-              </h1>
-              <p>An employee has signed the TBS Safety &amp; Risk Management Program – 2027.</p>
+              <div style="background:#efad76;border-radius:6px;margin:0 0 20px;padding:14px 20px;display:table;width:100%;box-sizing:border-box;">
+                <div style="display:table-cell;vertical-align:middle;width:130px;">
+                  <img src="https://tbs-server.onrender.com/public/TBS%20New%20logo.svg" alt="TBS" width="120" style="display:block;"/>
+                </div>
+                <div style="display:table-cell;vertical-align:middle;text-align:right;">
+                  <div style="color:#000;font-size:18px;font-weight:800;">
+                    SAFETY &amp; RISK MANAGEMENT PROGRAM &#8211; 2027</div>
+                  <div style="color:rgba(0,0,0,0.7);font-size:14px;margin-top:4px;">Employee Acknowledgment</div>
+                </div>
+              </div>
+              <p>An employee has signed the TBS Safety &amp; Risk Management Program &#8211; 2027.</p>
               <h3>Employee Information</h3>
               <ul>
                 <li><strong>Name:</strong> ${firstName} ${lastName}</li>
@@ -251,7 +259,13 @@ router.post('/api/safety-program-acknowledgment', async (req, res) => {
                 <img src="cid:signature" alt="Signature" style="max-width:300px;max-height:100px;border:1px solid #ddd;border-radius:4px;"/>
               </div>
               <hr style="margin:20px 0;"/>
-              <p style="font-size:14px;">Traffic &amp; Barrier Solutions, LLC<br/>P.O. Box 155, Calhoun, GA 30703<br/>
+              <div style="text-align:center;margin-bottom:16px;">
+                <a href="https://www.trafficbarriersolutions.com/employee-dashboard"
+                   style="display:inline-block;background:#1e3a8a;color:#fff;padding:12px 28px;border-radius:6px;text-decoration:none;font-weight:bold;font-size:15px;">
+                  Go to Employee Dashboard
+                </a>
+              </div>
+              <p style="font-size:14px;text-align:center;">Traffic &amp; Barrier Solutions, LLC<br/>P.O. Box 155, Calhoun, GA 30703<br/>
               Phone: (706) 263-0175<br/><a href="http://www.trafficbarriersolutions.com">www.trafficbarriersolutions.com</a></p>
             </div>
           </body>
@@ -259,7 +273,7 @@ router.post('/api/safety-program-acknowledgment', async (req, res) => {
       `,
       attachments: [
         { filename: `${firstName}_${lastName}_signature.png`, content: sigBuffer, cid: 'signature' },
-        { filename: `${firstName}_${lastName}_safety_program_acknowledgment.pdf`, content: pdfBuffer, contentType: 'application/pdf' },
+{ filename: `${firstName}_${lastName}_safety_program_acknowledgment.pdf`, content: pdfBuffer, contentType: 'application/pdf' },
       ],
     };
 
