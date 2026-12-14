@@ -5,6 +5,7 @@ const TimeClockEmployee = require('../models/timeClockEmployee');
 const DisciplineEmployee = require('../models/disciplineEmployee');
 const Admin = require('../models/Admin');
 const Discipline = require('../models/discipline');
+const SafetyProgramAck = require('../models/safetyProgramAck');
 const ShopWorkOrder = require('../models/shopWorkOrder');
 const WorkOrder = require('../models/workorder');
 const { transporter } = require('../utils/emailConfig');
@@ -1115,6 +1116,26 @@ router.get('/clockout-check/:employeeId', async (req, res) => {
           allowed: false,
           reason: 'work_order_required',
           message: `You must complete a Work Order for this session before clocking out. (${woCount}/${needed} filled)`,
+          employeeName: empName
+        });
+      }
+    }
+
+    // Check 3: Meeting purpose requires a signed Safety Program Acknowledgment today
+    if (purpose === 'Meeting') {
+      const todayStart = new Date(clockInDay + 'T00:00:00');
+      const todayEnd = new Date(clockInDay + 'T23:59:59');
+      const ack = await SafetyProgramAck.findOne({
+        $or: [
+          { firstName: { $regex: new RegExp(empName.split(' ')[0], 'i') }, lastName: { $regex: new RegExp(empName.split(' ').slice(1).join(' '), 'i') } }
+        ],
+        signedAt: { $gte: todayStart, $lte: todayEnd }
+      });
+      if (!ack) {
+        return res.json({
+          allowed: false,
+          reason: 'safety_program_required',
+          message: 'You must sign the Safety & Risk Management Program before clocking out of a Meeting.',
           employeeName: empName
         });
       }
