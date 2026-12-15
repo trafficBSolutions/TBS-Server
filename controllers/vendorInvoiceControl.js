@@ -2,6 +2,17 @@ const VendorInvoice = require('../models/vendorInvoice');
 const { transporter } = require('../utils/emailConfig');
 const PDFDocument = require('pdfkit');
 const https = require('https');
+const multer = require('multer');
+
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 10 * 1024 * 1024 },
+  fileFilter: (req, file, cb) => {
+    if (file.mimetype === 'application/pdf') cb(null, true);
+    else cb(new Error('Only PDF files are accepted.'));
+  },
+});
+exports.uploadMiddleware = upload.single('invoicePdf');
 
 const LOGO_IMG = '<img src="https://tbs-server.onrender.com/public/TBS%20New%20logo.svg" alt="TBS" width="120" style="display:block;margin:0 auto 10px" />';
 
@@ -64,6 +75,7 @@ function generateVendorInvoicePDF(data) {
 exports.submitVendorInvoice = async (req, res) => {
   try {
     const { vendorName, vendorEmail, vendorPhone, invoiceNumber, invoiceDate, dueDate, amount, description, recaptchaToken } = req.body;
+    const uploadedFile = req.file;
 
     if (!vendorName || !vendorEmail || !amount) {
       return res.status(400).json({ error: 'Vendor name, email, and amount are required.' });
@@ -79,8 +91,10 @@ exports.submitVendorInvoice = async (req, res) => {
       return res.status(400).json({ error: 'reCAPTCHA verification failed. Please try again.' });
     }
 
-    const pdfBuffer = await generateVendorInvoicePDF({ vendorName, vendorEmail, vendorPhone, invoiceNumber, invoiceDate, dueDate, amount, description });
     const pdfName = `VendorInvoice_${vendorName.replace(/\s+/g, '_')}_${Date.now()}.pdf`;
+    const pdfBuffer = uploadedFile
+      ? uploadedFile.buffer
+      : await generateVendorInvoicePDF({ vendorName, vendorEmail, vendorPhone, invoiceNumber, invoiceDate, dueDate, amount, description });
 
     const record = await VendorInvoice.create({
       vendorName, vendorEmail, vendorPhone, invoiceNumber,
