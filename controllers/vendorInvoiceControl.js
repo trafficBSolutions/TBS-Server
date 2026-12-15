@@ -3,6 +3,8 @@ const { transporter } = require('../utils/emailConfig');
 const PDFDocument = require('pdfkit');
 const https = require('https');
 
+const LOGO_IMG = '<img src="https://tbs-server.onrender.com/public/TBS%20New%20logo.svg" alt="TBS" width="120" style="display:block;margin:0 auto 10px" />';
+
 const RECAPTCHA_SECRET = process.env.RECAPTCHA_SECRET_KEY;
 const ADMIN_EMAIL = 'tbsolutions9@gmail.com';
 
@@ -96,16 +98,24 @@ exports.submitVendorInvoice = async (req, res) => {
       to: ADMIN_EMAIL,
       subject: `New Vendor Invoice — ${vendorName}`,
       html: `
-        <div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;padding:20px;background:#fff;border-radius:8px">
-          <h2 style="background:#efad76;padding:14px;border-radius:6px;margin:0 0 16px">New Vendor Invoice Received</h2>
-          <p><strong>Vendor:</strong> ${vendorName}</p>
-          <p><strong>Email:</strong> ${vendorEmail}</p>
-          ${vendorPhone ? `<p><strong>Phone:</strong> ${vendorPhone}</p>` : ''}
-          ${invoiceNumber ? `<p><strong>Invoice #:</strong> ${invoiceNumber}</p>` : ''}
-          <p><strong>Amount:</strong> $${Number(amount).toFixed(2)}</p>
-          ${dueDate ? `<p><strong>Due Date:</strong> ${new Date(dueDate).toLocaleDateString()}</p>` : ''}
-          ${description ? `<p><strong>Description:</strong> ${description}</p>` : ''}
-          <p style="margin-top:20px;color:#555">The completed PDF is attached.</p>
+        <div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;padding:0;background:#fff;border-radius:8px;overflow:hidden">
+          <div style="background:#efad76;padding:20px 24px;text-align:center">
+            ${LOGO_IMG}
+            <h2 style="margin:0;font-size:20px;color:#1a1a1a">New Vendor Invoice Received</h2>
+          </div>
+          <div style="padding:24px">
+            <p><strong>Vendor:</strong> ${vendorName}</p>
+            <p><strong>Email:</strong> ${vendorEmail}</p>
+            ${vendorPhone ? `<p><strong>Phone:</strong> ${vendorPhone}</p>` : ''}
+            ${invoiceNumber ? `<p><strong>Invoice #:</strong> ${invoiceNumber}</p>` : ''}
+            <p><strong>Amount:</strong> $${Number(amount).toFixed(2)}</p>
+            ${dueDate ? `<p><strong>Due Date:</strong> ${new Date(dueDate).toLocaleDateString()}</p>` : ''}
+            ${description ? `<p><strong>Description:</strong> ${description}</p>` : ''}
+            <p style="margin-top:20px;color:#555">The completed PDF is attached.</p>
+          </div>
+          <div style="background:#f5f5f5;padding:14px 24px;text-align:center;font-size:12px;color:#888">
+            Traffic &amp; Barrier Solutions, LLC &bull; 723 N Wall St, Calhoun, GA 30701
+          </div>
         </div>`,
       attachments: [{ filename: pdfName, content: pdfBuffer }],
     }).catch((e) => console.error('[vendor-invoice] email error:', e));
