@@ -33,34 +33,40 @@ const submitHydrovac = async (req, res) => {
       ],
       subject: 'HYDROVAC SERVICE REQUEST',
       html: `
-        <html>
-          <body style="margin: 0; padding: 20px; font-family: Arial, sans-serif; background-color: #e7e7e7; color: #000;">
-            <div style="max-width: 600px; margin: auto; background: #fff; padding: 20px; border-radius: 8px;">
-              <h1 style="text-align: center; background-color: #efad76; padding: 15px; border-radius: 6px;">HYDROVAC SERVICE REQUEST</h1>
-              <p>Hi <strong>${first} ${last}</strong>,</p>
-              <p>Your hydrovac service request has been received! We will contact you within 48 hours.</p>
-              <h3>Contact Info:</h3>
-              <ul style="padding-left: 20px; margin: 0;">
-                <li><strong>Name:</strong> ${first} ${last}</li>
-                <li><strong>Company:</strong> ${company}</li>
-                <li><strong>Email:</strong> ${email}</li>
-                <li><strong>Phone:</strong> ${phone}</li>
-              </ul>
-              <h3>Job Site:</h3>
-              <ul style="padding-left: 20px; margin: 0;">
-                <li>${address}, ${city}, ${state} ${zip}</li>
-              </ul>
-              <h3>Service Details:</h3>
-              <ul style="padding-left: 20px; margin: 0;">
-                <li><strong>Service Type:</strong> ${serviceType}</li>
-                <li><strong>Preferred Date:</strong> ${preferredDate}</li>
-                <li><strong>Message:</strong> ${message}</li>
-              </ul>
-              <hr style="margin: 20px 0;">
-              <p style="font-size: 14px;">Traffic & Barrier Solutions, LLC<br>721 N Wall St, Calhoun, GA 30701<br>Email: materialworx2@gmail.com<br><a href="http://www.trafficbarriersolutions.com">www.trafficbarriersolutions.com</a></p>
-            </div>
-          </body>
-        </html>`
+<html>
+<body style="margin:0;padding:20px;font-family:Arial,sans-serif;background:#e7e7e7;color:#000;">
+  <div style="max-width:640px;margin:auto;background:#fff;padding:24px;border-radius:8px;">
+    <div style="background:#efad76;border-radius:6px;margin:0 0 20px;padding:14px 20px;display:table;width:100%;box-sizing:border-box;">
+      <div style="display:table-cell;vertical-align:middle;width:130px;">
+        <img src="https://tbs-server.onrender.com/public/TBS%20New%20logo.svg" alt="TBS" width="120" style="display:block;" />
+      </div>
+      <div style="display:table-cell;vertical-align:middle;text-align:right;">
+        <div style="color:#fff;font-size:18px;font-weight:800;">HYDROVAC SERVICE REQUEST</div>
+        <div style="color:rgba(255,255,255,0.85);font-size:14px;margin-top:4px;">${first} ${last}</div>
+      </div>
+    </div>
+    <div style="background:#f9f9f9;padding:14px;border-radius:6px;margin-bottom:20px;">
+      <p style="margin:4px 0;">Hi <strong>${first} ${last}</strong>, your hydrovac service request has been received! We will contact you within 48 hours.</p>
+    </div>
+    <h3 style="background:#17365D;color:#fff;padding:8px 12px;border-radius:4px;margin:0 0 10px;">Contact Info</h3>
+    <table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:20px;">
+      <tr><td style="padding:6px 10px;border:1px solid #ddd;font-weight:bold;width:50%;">Name</td><td style="padding:6px 10px;border:1px solid #ddd;">${first} ${last}</td></tr>
+      <tr><td style="padding:6px 10px;border:1px solid #ddd;font-weight:bold;">Company</td><td style="padding:6px 10px;border:1px solid #ddd;">${company}</td></tr>
+      <tr><td style="padding:6px 10px;border:1px solid #ddd;font-weight:bold;">Email</td><td style="padding:6px 10px;border:1px solid #ddd;">${email}</td></tr>
+      <tr><td style="padding:6px 10px;border:1px solid #ddd;font-weight:bold;">Phone</td><td style="padding:6px 10px;border:1px solid #ddd;">${phone}</td></tr>
+      <tr><td style="padding:6px 10px;border:1px solid #ddd;font-weight:bold;">Job Site</td><td style="padding:6px 10px;border:1px solid #ddd;">${address}, ${city}, ${state} ${zip}</td></tr>
+      <tr><td style="padding:6px 10px;border:1px solid #ddd;font-weight:bold;">Service Type</td><td style="padding:6px 10px;border:1px solid #ddd;">${serviceType}</td></tr>
+      <tr><td style="padding:6px 10px;border:1px solid #ddd;font-weight:bold;">Preferred Date</td><td style="padding:6px 10px;border:1px solid #ddd;">${preferredDate}</td></tr>
+      ${message ? `<tr><td style="padding:6px 10px;border:1px solid #ddd;font-weight:bold;">Message</td><td style="padding:6px 10px;border:1px solid #ddd;">${message}</td></tr>` : ''}
+    </table>
+    <div style="text-align:center;border-top:2px solid #17365D;padding-top:16px;margin-top:24px;">
+      <p style="margin:4px 0;font-weight:bold;">Traffic &amp; Barrier Solutions, LLC</p>
+      <p style="margin:4px 0;">721 N Wall St, Calhoun, GA 30701 &nbsp;|&nbsp; materialworx2@gmail.com</p>
+      <p style="margin:4px 0;"><a href="http://www.trafficbarriersolutions.com">www.trafficbarriersolutions.com</a></p>
+    </div>
+  </div>
+</body>
+</html>`
     };
 
     transporter.sendMail(mailOptions, (err, info) => {
