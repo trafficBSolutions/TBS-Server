@@ -3,9 +3,9 @@ const { transporter } = require('../utils/emailConfig');
 const path = require('path');
 
 const NOTIFY_EMAILS = [
-  { name: 'William Rowell', address: 'tbsolutions1999@gmail.com' },
+  { name: 'Bryson Davis', address: 'tbsolutions1999@gmail.com' },
   { name: 'Leah Davis', address: 'trafficandbarriersolutions.ap@gmail.com' },
-  { name: 'Bryson Davis', address: 'tbsolutions9@gmail.com' },
+  { name: 'William Rowell', address: 'tbsolutions9@gmail.com' },
   { name: 'Carson Speer', address: 'tbsolutions4@gmail.com' },
   { name: 'Debbie Owens', address: 'tbsolutions1995@gmail.com' },
   { name: 'Dasia Diskey', address: 'materialworx2@gmail.com' },
