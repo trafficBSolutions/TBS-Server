@@ -50,11 +50,13 @@ const resolveAllowedIps = async () => {
   const hostnameSouth = process.env.TIMECLOCK_HOSTNAME_SOUTH;
   const hostnameHouse = process.env.TIMECLOCK_HOSTNAME_HOUSE;
   const staticIpv4 = process.env.TIMECLOCK_IPV4;
+  const staticIpv4House = process.env.TIMECLOCK_IPV4_HOUSE;
   const staticIpv6 = process.env.TIMECLOCK_IPV6;
   const ips = new Set(['127.0.0.1', '::1']);
 
   // Add any static IPs from env (supports comma-separated lists)
   if (staticIpv4) { staticIpv4.split(',').map(ip => ip.trim()).filter(Boolean).forEach(ip => { ips.add(ip); ips.add(`::ffff:${ip}`); }); }
+  if (staticIpv4House) { staticIpv4House.split(',').map(ip => ip.trim()).filter(Boolean).forEach(ip => { ips.add(ip); ips.add(`::ffff:${ip}`); }); }
   if (staticIpv6) { staticIpv6.split(',').map(ip => ip.trim()).filter(Boolean).forEach(ip => ips.add(ip)); }
 
   // Resolve hostnames dynamically (North GA + South GA + House)
