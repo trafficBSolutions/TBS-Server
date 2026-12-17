@@ -13,6 +13,16 @@ router.post('/hydrovac', submitHydrovac);
 router.get('/hydrovac/month', getHydrovacByMonth);
 router.get('/hydrovac/day', getHydrovacByDay);
 
+router.get('/hydrovac/:id', async (req, res) => {
+  try {
+    const job = await HydrovacRequest.findById(req.params.id);
+    if (!job) return res.status(404).json({ error: 'Request not found' });
+    res.json(job);
+  } catch (err) {
+    res.status(500).json({ error: 'Server error' });
+  }
+});
+
 // 🔄 Reschedule hydrovac request
 router.patch('/reschedule-hydrovac/:id', async (req, res) => {
   try {
