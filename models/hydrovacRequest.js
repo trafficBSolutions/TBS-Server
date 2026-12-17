@@ -13,6 +13,11 @@ const hydrovacSchema = new mongoose.Schema({
   serviceType: { type: String, required: true },
   preferredDate: { type: String, required: true },
   message: { type: String, required: true },
+  cancelled: { type: Boolean, default: false },
+  cancelledAt: { type: Date, default: null },
+  rescheduled: { type: Boolean, default: false },
+  rescheduledAt: { type: Date, default: null },
+  originalDate: { type: String, default: null },
 }, { timestamps: true });
 
 module.exports = mongoose.model('HydrovacRequest', hydrovacSchema);
