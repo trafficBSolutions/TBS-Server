@@ -22,6 +22,9 @@ const submitHydrovac = async (req, res) => {
 
     const newRequest = await HydrovacRequest.create({ first, last, company, email, phone, address, city, state, zip, serviceType, preferredDate, message });
 
+    const rescheduleLink = `https://www.trafficbarriersolutions.com/reschedule-hydrovac/${newRequest._id}`;
+    const cancelLink = `https://www.trafficbarriersolutions.com/cancel-hydrovac/${newRequest._id}`;
+
     const mailOptions = {
       from: 'Traffic & Barrier Solutions LLC <tbsolutions9@gmail.com>',
       to: email,
@@ -59,6 +62,10 @@ const submitHydrovac = async (req, res) => {
       <tr><td style="padding:6px 10px;border:1px solid #ddd;font-weight:bold;">Preferred Date</td><td style="padding:6px 10px;border:1px solid #ddd;">${preferredDate}</td></tr>
       ${message ? `<tr><td style="padding:6px 10px;border:1px solid #ddd;font-weight:bold;">Message</td><td style="padding:6px 10px;border:1px solid #ddd;">${message}</td></tr>` : ''}
     </table>
+    <h3 style="background:#17365D;color:#fff;padding:8px 12px;border-radius:4px;margin:0 0 10px;">Manage Your Request</h3>
+    <ul style="margin:0 0 20px;">
+      <li><a href="${rescheduleLink}">Reschedule</a> | <a href="${cancelLink}">Cancel</a></li>
+    </ul>
     <div style="text-align:center;border-top:2px solid #17365D;padding-top:16px;margin-top:24px;">
       <p style="margin:4px 0;font-weight:bold;">Traffic &amp; Barrier Solutions, LLC</p>
       <p style="margin:4px 0;">721 N Wall St, Calhoun, GA 30701 &nbsp;|&nbsp; materialworx2@gmail.com</p>
