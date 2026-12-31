@@ -72,14 +72,19 @@ router.post('/shop-invoices/:id/resend', async (req, res) => {
       ],
       subject: `Updated Invoice #${inv.invoiceNumber} for ${inv.customer} - ${inv.company}`,
       html: `
-        <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:30px;">
-          <h2 style="color:#17365D;">Dear ${inv.customer},</h2>
-          <p style="font-size:16px;">Your invoice <strong>#${inv.invoiceNumber}</strong> has been updated. Please see the attached revised invoice.</p>
-          <p style="font-size:16px;">If you have any questions, please email us at <a href="mailto:materialworx2@gmail.com">materialworx2@gmail.com</a>.</p>
-          <div style="margin-top:20px;font-size:13px;color:#666;border-top:1px solid #ddd;padding-top:15px;">
-            <p><strong>Bryson C Davis</strong></p>
-            <p>Traffic &amp; Barrier Solutions, LLC</p>
-            <p>723 N Wall Street, Calhoun, GA 30701</p>
+        <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;border-radius:8px;overflow:hidden;">
+          <div style="background:#17365D;padding:18px 24px;text-align:center;">
+            <img src="https://tbs-server.onrender.com/public/TBS%20New%20logo%20White.svg" alt="Traffic &amp; Barrier Solutions" style="height:60px;" />
+          </div>
+          <div style="background:#fff;padding:30px;">
+            <h2 style="color:#17365D;margin-top:0;">Dear ${inv.customer},</h2>
+            <p style="font-size:16px;">Your invoice <strong>#${inv.invoiceNumber}</strong> has been updated. Please see the attached revised invoice.</p>
+            <p style="font-size:16px;">If you have any questions, please email us at <a href="mailto:materialworx2@gmail.com">materialworx2@gmail.com</a>.</p>
+            <div style="margin-top:20px;font-size:13px;color:#666;border-top:1px solid #ddd;padding-top:15px;">
+              <p><strong>Bryson C Davis</strong></p>
+              <p>Traffic &amp; Barrier Solutions, LLC</p>
+              <p>723 N Wall Street, Calhoun, GA 30701</p>
+            </div>
           </div>
         </div>`,
       attachments: [{
@@ -115,11 +120,14 @@ router.post('/shop-invoices/:id/late-notice', async (req, res) => {
       ],
       subject: `NOTICE OF OUTSTANDING INVOICE #${inv.invoiceNumber} — ${inv.customer} - ${inv.company}`,
       html: `
-        <div style="font-family:Arial,sans-serif;max-width:620px;margin:0 auto;padding:30px;">
-          <div style="background:#17365D;color:#fff;padding:16px 24px;border-radius:6px 6px 0 0;">
+        <div style="font-family:Arial,sans-serif;max-width:620px;margin:0 auto;border-radius:8px;overflow:hidden;">
+          <div style="background:#17365D;padding:18px 24px;text-align:center;">
+            <img src="https://tbs-server.onrender.com/public/TBS%20New%20logo%20White.svg" alt="Traffic &amp; Barrier Solutions" style="height:60px;" />
+          </div>
+          <div style="background:#17365D;color:#fff;padding:14px 24px;">
             <h2 style="margin:0;font-size:18px;">NOTICE OF OUTSTANDING INVOICE &amp; LATE PAYMENT POLICY</h2>
           </div>
-          <div style="border:1px solid #17365D;border-top:none;padding:24px;border-radius:0 0 6px 6px;">
+          <div style="border:1px solid #17365D;border-top:none;padding:24px;background:#fff;">
             <p style="font-size:15px;">Dear <strong>${inv.customer}</strong>,</p>
             <p style="font-size:15px;line-height:1.6;">Our records indicate that the attached invoice <strong>#${inv.invoiceNumber}</strong> from 2026 remains outstanding.</p>
             <div style="background:#fff8e1;border-left:4px solid #f9a825;padding:14px 18px;margin:20px 0;border-radius:4px;">
