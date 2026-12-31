@@ -31,6 +31,7 @@ const transporter4 = makeTransport('EMAIL_USER_4', 'EMAIL_PASS_4');
 const transporter5 = makeTransport('EMAIL_USER_5', 'EMAIL_PASS_5');
 const transporter6 = makeTransport('EMAIL_USER_6', 'EMAIL_PASS_6');
 const transporter7 = makeTransport('EMAIL_USER_7', 'EMAIL_PASS_7'); // trafficandbarriersolutions.ap@gmail.com
+const transporterMWAP = makeTransport('MATERIAL_WORX_AP_EMAIL', 'MATERIAL_WORX_AP_PASS');
 
 module.exports = {
   transporter,
@@ -40,4 +41,5 @@ module.exports = {
   transporter5,
   transporter6,
   transporter7,
+  transporterMWAP,
 };
