@@ -1,4 +1,4 @@
-const { transporter } = require('../utils/emailConfig');
+const { transporterMWAP } = require('../utils/emailConfig');
 const { generateQuotePdf, generateInvoicePdf } = require('../services/quotePDF');
 const Quote = require('../models/quoteuser');
 const ShopInvoice = require('../models/shopinvoice');
@@ -24,13 +24,13 @@ const submitQuote = async (req, res) => {
         const emailList = email.split(',').map(e => e.trim()).filter(e => e);
 
         const mailOptions = {
-            from: 'Traffic & Barrier Solutions LLC <tbsolutions9@gmail.com>',
+            from: 'Traffic & Barrier Solutions LLC <materialworx.ap@gmail.com>',
             to: emailList,
             cc: [
                 { name: 'Traffic & Barrier Solutions LLC', address: 'tbsolutions9@gmail.com' },
+                { name: 'Material Worx', address: 'materialworx2@gmail.com' },
                 { name: 'Carson Speer', address: 'tbsolutions4@gmail.com' },
-                { name: 'Bryson Davis', address: 'tbsolutions3@gmail.com' },
-                { name: 'bryson davis', address: 'mxbrysondavis@gmail.com' },
+                { name: 'TBS', address: 'tbsolutions1999@gmail.com' },
             ],
             subject: `Quote for ${customer} - ${company}`,
             html: `
@@ -74,7 +74,7 @@ const submitQuote = async (req, res) => {
             ]
         };
 
-        transporter.sendMail(mailOptions, (error, info) => {
+        transporterMWAP.sendMail(mailOptions, (error, info) => {
             if (error) {
                 console.log('Error sending quote email:', error);
                 return res.status(500).json({ error: 'Failed to send quote email' });
@@ -135,13 +135,13 @@ const resendQuote = async (req, res) => {
         const emailList = quote.email.split(',').map(e => e.trim()).filter(e => e);
 
         const mailOptions = {
-            from: 'Traffic & Barrier Solutions LLC <tbsolutions9@gmail.com>',
+            from: 'Traffic & Barrier Solutions LLC <materialworx.ap@gmail.com>',
             to: emailList,
             cc: [
                 { name: 'Traffic & Barrier Solutions LLC', address: 'tbsolutions9@gmail.com' },
+                { name: 'Material Worx', address: 'materialworx2@gmail.com' },
                 { name: 'Carson Speer', address: 'tbsolutions4@gmail.com' },
-                { name: 'Bryson Davis', address: 'tbsolutions3@gmail.com' },
-                { name: 'bryson davis', address: 'mxbrysondavis@gmail.com' },
+                { name: 'TBS', address: 'tbsolutions1999@gmail.com' },
             ],
             subject: `Quote for ${quote.customer} - ${quote.company}`,
             html: `
@@ -185,7 +185,7 @@ const resendQuote = async (req, res) => {
             ]
         };
 
-        transporter.sendMail(mailOptions, async (error, info) => {
+        transporterMWAP.sendMail(mailOptions, async (error, info) => {
             if (error) {
                 console.log('Error resending quote email:', error);
                 return res.status(500).json({ error: 'Failed to resend quote email' });
@@ -234,14 +234,13 @@ const submitInvoice = async (req, res) => {
         ];
 
         const mailOptions = {
-            from: 'Traffic & Barrier Solutions LLC <tbsolutions9@gmail.com>',
+            from: 'Traffic & Barrier Solutions LLC <materialworx.ap@gmail.com>',
             to: emailList,
             cc: [
                 { name: 'Traffic & Barrier Solutions LLC', address: 'tbsolutions9@gmail.com' },
+                { name: 'Material Worx', address: 'materialworx2@gmail.com' },
                 { name: 'Carson Speer', address: 'tbsolutions4@gmail.com' },
-                { name: 'Bryson Davis', address: 'tbsolutions3@gmail.com' },
-                { name: 'bryson davis', address: 'mxbrysondavis@gmail.com' },
-                { name: 'Dasia Diskey', address: 'materialworx2@gmail.com' },
+                { name: 'TBS', address: 'tbsolutions1999@gmail.com' },
             ],
             subject: `Invoice #${invoiceNumber} for ${customer} - ${company}`,
             html: `
@@ -265,7 +264,7 @@ const submitInvoice = async (req, res) => {
             attachments
         };
 
-        transporter.sendMail(mailOptions, (error, info) => {
+        transporterMWAP.sendMail(mailOptions, (error, info) => {
             if (error) {
                 console.log('Error sending invoice email:', error);
                 return res.status(500).json({ error: 'Failed to send invoice email' });
@@ -292,12 +291,12 @@ const approveQuote = async (req, res) => {
 
         // Notify team of approval
         const mailOptions = {
-            from: 'Traffic & Barrier Solutions LLC <tbsolutions9@gmail.com>',
-            to: ['materialworx2@gmail.com', 'tbsolutions9@gmail.com', 'tbsolutions4@gmail.com'],
+            from: 'Traffic & Barrier Solutions LLC <materialworx.ap@gmail.com>',
+            to: ['tbsolutions9@gmail.com', 'materialworx2@gmail.com', 'tbsolutions4@gmail.com', 'tbsolutions1999@gmail.com'],
             subject: `✅ Quote Approved by ${quote.customer} - ${quote.company}`,
             html: `<p style="font-family:Arial;font-size:16px;"><strong>${quote.customer}</strong> from <strong>${quote.company}</strong> has approved their quote (Total: $${quote.computed.total.toFixed(2)}).</p>`
         };
-        transporter.sendMail(mailOptions);
+        transporterMWAP.sendMail(mailOptions);
 
         res.send('<h1 style="font-family:Arial;color:#17365D;">✅ Quote Approved!</h1><p style="font-family:Arial;">Thank you for approving your quote. Our team will be in touch shortly.</p>');
     } catch (error) {
