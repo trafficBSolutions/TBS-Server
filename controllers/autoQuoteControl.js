@@ -37,31 +37,27 @@ const submitQuote = async (req, res) => {
             <!DOCTYPE html>
             <html>
             <body style="font-family:Arial,sans-serif;margin:0;padding:20px;background:#f5f5f5;">
-                <div style="max-width:600px;margin:0 auto;background:#fff;padding:30px;border-radius:8px;">
-                    
-                    <h2 style="color:#17365D;margin-top:0;">Dear ${customer},</h2>
-                    
-                    <p style="font-size:16px;line-height:1.6;">
-                        Thank you for your interest in Traffic & Barrier Solutions! Please see the attached quote for your project.
-                    </p>
-                    
-                    <p style="font-size:16px;line-height:1.6;">
-                        If you have any questions or would like to proceed, please email us at <strong><a href="mailto:materialworx2@gmail.com">materialworx2@gmail.com</a></strong>.
-                    </p>
-
-                    <div style="text-align:center;margin:30px 0;">
-                        <a href="${process.env.SERVER_URL || 'https://www.trafficbarriersolutions.com'}/api/quotes/${newQuote._id}/approve" 
-                           style="display:inline-block;padding:14px 30px;background:#17365D;color:#fff;text-decoration:none;border-radius:6px;font-size:16px;font-weight:bold;">
-                            ✅ Approve Quote
-                        </a>
+                <div style="max-width:600px;margin:0 auto;border-radius:8px;overflow:hidden;">
+                    <div style="background:#17365D;padding:18px 24px;text-align:center;">
+                        <img src="https://tbs-server.onrender.com/public/TBS%20New%20logo%20White.svg" alt="Traffic &amp; Barrier Solutions" style="height:60px;" />
                     </div>
-
-                    <div style="margin-top:30px;padding-top:20px;border-top:1px solid #ddd;font-size:14px;color:#666;">
-                        <p style="margin:5px 0;"><strong>Bryson C Davis</strong></p>
-                        <p style="margin:5px 0;">Traffic & Barrier Solutions, LLC</p>
-                        <p style="margin:5px 0;">723 N Wall Street, Calhoun, GA 30701</p>
-                        <p style="margin:5px 0;">Email: materialworx2@gmail.com</p>
-                        <p style="margin:5px 0;">www.trafficbarriersolutions.com</p>
+                    <div style="background:#fff;padding:30px;">
+                        <h2 style="color:#17365D;margin-top:0;">Dear ${customer},</h2>
+                        <p style="font-size:16px;line-height:1.6;">Thank you for your interest in Traffic &amp; Barrier Solutions! Please see the attached quote for your project.</p>
+                        <p style="font-size:16px;line-height:1.6;">If you have any questions or would like to proceed, please email us at <strong><a href="mailto:materialworx2@gmail.com">materialworx2@gmail.com</a></strong>.</p>
+                        <div style="text-align:center;margin:30px 0;">
+                            <a href="${process.env.SERVER_URL || 'https://www.trafficbarriersolutions.com'}/api/quotes/${newQuote._id}/approve"
+                               style="display:inline-block;padding:14px 30px;background:#17365D;color:#fff;text-decoration:none;border-radius:6px;font-size:16px;font-weight:bold;">
+                                ✅ Approve Quote
+                            </a>
+                        </div>
+                        <div style="margin-top:30px;padding-top:20px;border-top:1px solid #ddd;font-size:14px;color:#666;">
+                            <p style="margin:5px 0;"><strong>Bryson C Davis</strong></p>
+                            <p style="margin:5px 0;">Traffic &amp; Barrier Solutions, LLC</p>
+                            <p style="margin:5px 0;">723 N Wall Street, Calhoun, GA 30701</p>
+                            <p style="margin:5px 0;">Email: materialworx2@gmail.com</p>
+                            <p style="margin:5px 0;">www.trafficbarriersolutions.com</p>
+                        </div>
                     </div>
                 </div>
             </body>
@@ -148,31 +144,27 @@ const resendQuote = async (req, res) => {
             <!DOCTYPE html>
             <html>
             <body style="font-family:Arial,sans-serif;margin:0;padding:20px;background:#f5f5f5;">
-                <div style="max-width:600px;margin:0 auto;background:#fff;padding:30px;border-radius:8px;">
-                    
-                    <h2 style="color:#17365D;margin-top:0;">Dear ${quote.customer},</h2>
-                    
-                    <p style="font-size:16px;line-height:1.6;">
-                        Thank you for your interest in Traffic & Barrier Solutions! Please see the attached quote for your project.
-                    </p>
-                    
-                    <p style="font-size:16px;line-height:1.6;">
-                        If you have any questions or would like to proceed, please email us at <strong><a href="mailto:materialworx2@gmail.com">materialworx2@gmail.com</a></strong>.
-                    </p>
-
-                    <div style="text-align:center;margin:30px 0;">
-                        <a href="${process.env.SERVER_URL || 'https://www.trafficbarriersolutions.com'}/api/quotes/${quote._id}/approve" 
-                           style="display:inline-block;padding:14px 30px;background:#17365D;color:#fff;text-decoration:none;border-radius:6px;font-size:16px;font-weight:bold;">
-                            ✅ Approve Quote
-                        </a>
+                <div style="max-width:600px;margin:0 auto;border-radius:8px;overflow:hidden;">
+                    <div style="background:#17365D;padding:18px 24px;text-align:center;">
+                        <img src="https://tbs-server.onrender.com/public/TBS%20New%20logo%20White.svg" alt="Traffic &amp; Barrier Solutions" style="height:60px;" />
                     </div>
-
-                    <div style="margin-top:30px;padding-top:20px;border-top:1px solid #ddd;font-size:14px;color:#666;">
-                        <p style="margin:5px 0;"><strong>Bryson C Davis</strong></p>
-                        <p style="margin:5px 0;">Traffic & Barrier Solutions, LLC</p>
-                        <p style="margin:5px 0;">723 N Wall Street, Calhoun, GA 30701</p>
-                        <p style="margin:5px 0;">Email: materialworx2@gmail.com</p>
-                        <p style="margin:5px 0;">www.trafficbarriersolutions.com</p>
+                    <div style="background:#fff;padding:30px;">
+                        <h2 style="color:#17365D;margin-top:0;">Dear ${quote.customer},</h2>
+                        <p style="font-size:16px;line-height:1.6;">Thank you for your interest in Traffic &amp; Barrier Solutions! Please see the attached quote for your project.</p>
+                        <p style="font-size:16px;line-height:1.6;">If you have any questions or would like to proceed, please email us at <strong><a href="mailto:materialworx2@gmail.com">materialworx2@gmail.com</a></strong>.</p>
+                        <div style="text-align:center;margin:30px 0;">
+                            <a href="${process.env.SERVER_URL || 'https://www.trafficbarriersolutions.com'}/api/quotes/${quote._id}/approve"
+                               style="display:inline-block;padding:14px 30px;background:#17365D;color:#fff;text-decoration:none;border-radius:6px;font-size:16px;font-weight:bold;">
+                                ✅ Approve Quote
+                            </a>
+                        </div>
+                        <div style="margin-top:30px;padding-top:20px;border-top:1px solid #ddd;font-size:14px;color:#666;">
+                            <p style="margin:5px 0;"><strong>Bryson C Davis</strong></p>
+                            <p style="margin:5px 0;">Traffic &amp; Barrier Solutions, LLC</p>
+                            <p style="margin:5px 0;">723 N Wall Street, Calhoun, GA 30701</p>
+                            <p style="margin:5px 0;">Email: materialworx2@gmail.com</p>
+                            <p style="margin:5px 0;">www.trafficbarriersolutions.com</p>
+                        </div>
                     </div>
                 </div>
             </body>
@@ -247,16 +239,21 @@ const submitInvoice = async (req, res) => {
             <!DOCTYPE html>
             <html>
             <body style="font-family:Arial,sans-serif;margin:0;padding:20px;background:#f5f5f5;">
-                <div style="max-width:600px;margin:0 auto;background:#fff;padding:30px;border-radius:8px;">
-                    <h2 style="color:#17365D;margin-top:0;">Dear ${customer},</h2>
-                    <p style="font-size:16px;line-height:1.6;">Please see the attached invoice <strong>#${invoiceNumber}</strong> for your project.</p>
-                    <p style="font-size:16px;line-height:1.6;">If you have any questions, please email us at <strong><a href="mailto:materialworx2@gmail.com">materialworx2@gmail.com</a></strong>.</p>
-                    <div style="margin-top:30px;padding-top:20px;border-top:1px solid #ddd;font-size:14px;color:#666;">
-                        <p style="margin:5px 0;"><strong>Bryson C Davis</strong></p>
-                        <p style="margin:5px 0;">Traffic & Barrier Solutions, LLC</p>
-                        <p style="margin:5px 0;">723 N Wall Street, Calhoun, GA 30701</p>
-                        <p style="margin:5px 0;">Email: materialworx2@gmail.com</p>
-                        <p style="margin:5px 0;">www.trafficbarriersolutions.com</p>
+                <div style="max-width:600px;margin:0 auto;border-radius:8px;overflow:hidden;">
+                    <div style="background:#17365D;padding:18px 24px;text-align:center;">
+                        <img src="https://tbs-server.onrender.com/public/TBS%20New%20logo%20White.svg" alt="Traffic &amp; Barrier Solutions" style="height:60px;" />
+                    </div>
+                    <div style="background:#fff;padding:30px;">
+                        <h2 style="color:#17365D;margin-top:0;">Dear ${customer},</h2>
+                        <p style="font-size:16px;line-height:1.6;">Please see the attached invoice <strong>#${invoiceNumber}</strong> for your project.</p>
+                        <p style="font-size:16px;line-height:1.6;">If you have any questions, please email us at <strong><a href="mailto:materialworx2@gmail.com">materialworx2@gmail.com</a></strong>.</p>
+                        <div style="margin-top:30px;padding-top:20px;border-top:1px solid #ddd;font-size:14px;color:#666;">
+                            <p style="margin:5px 0;"><strong>Bryson C Davis</strong></p>
+                            <p style="margin:5px 0;">Traffic &amp; Barrier Solutions, LLC</p>
+                            <p style="margin:5px 0;">723 N Wall Street, Calhoun, GA 30701</p>
+                            <p style="margin:5px 0;">Email: materialworx2@gmail.com</p>
+                            <p style="margin:5px 0;">www.trafficbarriersolutions.com</p>
+                        </div>
                     </div>
                 </div>
             </body>
@@ -294,7 +291,20 @@ const approveQuote = async (req, res) => {
             from: 'Traffic & Barrier Solutions LLC <materialworx.ap@gmail.com>',
             to: ['tbsolutions9@gmail.com', 'materialworx2@gmail.com', 'tbsolutions4@gmail.com', 'tbsolutions1999@gmail.com'],
             subject: `✅ Quote Approved by ${quote.customer} - ${quote.company}`,
-            html: `<p style="font-family:Arial;font-size:16px;"><strong>${quote.customer}</strong> from <strong>${quote.company}</strong> has approved their quote (Total: $${quote.computed.total.toFixed(2)}).</p>`
+            html: `
+            <!DOCTYPE html>
+            <html>
+            <body style="font-family:Arial,sans-serif;margin:0;padding:20px;background:#f5f5f5;">
+                <div style="max-width:600px;margin:0 auto;border-radius:8px;overflow:hidden;">
+                    <div style="background:#17365D;padding:18px 24px;text-align:center;">
+                        <img src="https://tbs-server.onrender.com/public/TBS%20New%20logo%20White.svg" alt="Traffic &amp; Barrier Solutions" style="height:60px;" />
+                    </div>
+                    <div style="background:#fff;padding:30px;">
+                        <p style="font-size:16px;"><strong>${quote.customer}</strong> from <strong>${quote.company}</strong> has approved their quote (Total: $${quote.computed.total.toFixed(2)}).</p>
+                    </div>
+                </div>
+            </body>
+            </html>`
         };
         transporterMWAP.sendMail(mailOptions);
 
