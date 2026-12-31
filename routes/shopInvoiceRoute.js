@@ -79,6 +79,23 @@ router.post('/shop-invoices/:id/resend', async (req, res) => {
           <div style="background:#fff;padding:30px;">
             <h2 style="color:#17365D;margin-top:0;">Dear ${inv.customer},</h2>
             <p style="font-size:16px;">Your invoice <strong>#${inv.invoiceNumber}</strong> has been updated. Please see the attached revised invoice.</p>
+            <table style="width:100%;border-collapse:collapse;font-size:13px;margin:20px 0;">
+              <thead><tr style="background:#17365D;color:#fff;">
+                <th style="padding:8px;text-align:left;">Item</th>
+                <th style="padding:8px;text-align:left;">Notes</th>
+                <th style="padding:8px;text-align:center;">Tax?</th>
+                <th style="padding:8px;text-align:center;">Qty</th>
+                <th style="padding:8px;text-align:right;">Per Unit</th>
+                <th style="padding:8px;text-align:right;">Total</th>
+              </tr></thead>
+              <tbody>${(inv.rows || []).map(r => `<tr><td style="padding:6px;border:1px solid #ddd;">${r.item}</td><td style="padding:6px;border:1px solid #ddd;">${r.description}</td><td style="padding:6px;border:1px solid #ddd;text-align:center;">${inv.isTaxExempt ? 'No' : (r.taxable ? 'Yes' : 'No')}</td><td style="padding:6px;border:1px solid #ddd;text-align:center;">${r.qty}</td><td style="padding:6px;border:1px solid #ddd;text-align:right;">$${Number(r.unitPrice).toFixed(2)}</td><td style="padding:6px;border:1px solid #ddd;text-align:right;">$${(r.qty * r.unitPrice).toFixed(2)}</td></tr>`).join('')}</tbody>
+            </table>
+            <div style="text-align:right;font-size:13px;margin-bottom:20px;">
+              <p style="margin:4px 0;">Subtotal: <strong>$${(inv.computed?.subtotal || 0).toFixed(2)}</strong></p>
+              <p style="margin:4px 0;">Tax: <strong>$${(inv.computed?.taxDue || 0).toFixed(2)}</strong></p>
+              ${inv.computed?.ccFee > 0 ? `<p style="margin:4px 0;">Card Fee (3%): <strong>$${inv.computed.ccFee.toFixed(2)}</strong></p>` : ''}
+              <p style="margin:4px 0;font-size:15px;">TOTAL: <strong>$${(inv.computed?.total || 0).toFixed(2)}</strong></p>
+            </div>
             <p style="font-size:16px;">If you have any questions, please email us at <a href="mailto:materialworx2@gmail.com">materialworx2@gmail.com</a>.</p>
             <div style="margin-top:20px;font-size:13px;color:#666;border-top:1px solid #ddd;padding-top:15px;">
               <p><strong>Bryson C Davis</strong></p>
@@ -107,6 +124,7 @@ router.post('/shop-invoices/:id/late-notice', async (req, res) => {
     if (!inv) return res.status(404).json({ error: 'Invoice not found' });
 
     const noticeDate = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    const pdfBuffer = await generateInvoicePdf(inv);
     const emailList = inv.email.split(',').map(e => e.trim()).filter(e => e);
 
     await transporterMWAP.sendMail({
@@ -147,7 +165,11 @@ router.post('/shop-invoices/:id/late-notice', async (req, res) => {
               <p style="margin:3px 0;">materialworx.ap@gmail.com</p>
             </div>
           </div>
-        </div>`
+        </div>`,
+      attachments: [{
+        filename: `TBS_Invoice_${inv.invoiceNumber}_${inv.customer.replace(/\s+/g, '_')}_${inv.date}.pdf`,
+        content: pdfBuffer
+      }]
     });
 
     res.json({ message: 'Late notice sent successfully' });
