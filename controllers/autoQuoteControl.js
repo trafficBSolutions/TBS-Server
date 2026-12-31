@@ -44,6 +44,23 @@ const submitQuote = async (req, res) => {
                     <div style="background:#fff;padding:30px;">
                         <h2 style="color:#17365D;margin-top:0;">Dear ${customer},</h2>
                         <p style="font-size:16px;line-height:1.6;">Thank you for your interest in Traffic &amp; Barrier Solutions! Please see the attached quote for your project.</p>
+                        <table style="width:100%;border-collapse:collapse;font-size:13px;margin:20px 0;">
+                          <thead><tr style="background:#17365D;color:#fff;">
+                            <th style="padding:8px;text-align:left;">Item</th>
+                            <th style="padding:8px;text-align:left;">Notes</th>
+                            <th style="padding:8px;text-align:center;">Tax?</th>
+                            <th style="padding:8px;text-align:center;">Qty</th>
+                            <th style="padding:8px;text-align:right;">Per Unit</th>
+                            <th style="padding:8px;text-align:right;">Total</th>
+                          </tr></thead>
+                          <tbody>${rows.map(r => `<tr><td style="padding:6px;border:1px solid #ddd;">${r.item}</td><td style="padding:6px;border:1px solid #ddd;">${r.description}</td><td style="padding:6px;border:1px solid #ddd;text-align:center;">${isTaxExempt ? 'No' : (r.taxable ? 'Yes' : 'No')}</td><td style="padding:6px;border:1px solid #ddd;text-align:center;">${r.qty}</td><td style="padding:6px;border:1px solid #ddd;text-align:right;">$${Number(r.unitPrice).toFixed(2)}</td><td style="padding:6px;border:1px solid #ddd;text-align:right;">$${(r.qty * r.unitPrice).toFixed(2)}</td></tr>`).join('')}</tbody>
+                        </table>
+                        <div style="text-align:right;font-size:13px;margin-bottom:20px;">
+                          <p style="margin:4px 0;">Subtotal: <strong>$${computed.subtotal.toFixed(2)}</strong></p>
+                          <p style="margin:4px 0;">Tax: <strong>$${computed.taxDue.toFixed(2)}</strong></p>
+                          ${computed.ccFee > 0 ? `<p style="margin:4px 0;">Card Fee (3%): <strong>$${computed.ccFee.toFixed(2)}</strong></p>` : ''}
+                          <p style="margin:4px 0;font-size:15px;">TOTAL: <strong>$${computed.total.toFixed(2)}</strong></p>
+                        </div>
                         <p style="font-size:16px;line-height:1.6;">If you have any questions or would like to proceed, please email us at <strong><a href="mailto:materialworx2@gmail.com">materialworx2@gmail.com</a></strong>.</p>
                         <div style="text-align:center;margin:30px 0;">
                             <a href="${process.env.SERVER_URL || 'https://www.trafficbarriersolutions.com'}/api/quotes/${newQuote._id}/approve"
@@ -151,6 +168,23 @@ const resendQuote = async (req, res) => {
                     <div style="background:#fff;padding:30px;">
                         <h2 style="color:#17365D;margin-top:0;">Dear ${quote.customer},</h2>
                         <p style="font-size:16px;line-height:1.6;">Thank you for your interest in Traffic &amp; Barrier Solutions! Please see the attached quote for your project.</p>
+                        <table style="width:100%;border-collapse:collapse;font-size:13px;margin:20px 0;">
+                          <thead><tr style="background:#17365D;color:#fff;">
+                            <th style="padding:8px;text-align:left;">Item</th>
+                            <th style="padding:8px;text-align:left;">Notes</th>
+                            <th style="padding:8px;text-align:center;">Tax?</th>
+                            <th style="padding:8px;text-align:center;">Qty</th>
+                            <th style="padding:8px;text-align:right;">Per Unit</th>
+                            <th style="padding:8px;text-align:right;">Total</th>
+                          </tr></thead>
+                          <tbody>${quote.rows.map(r => `<tr><td style="padding:6px;border:1px solid #ddd;">${r.item}</td><td style="padding:6px;border:1px solid #ddd;">${r.description}</td><td style="padding:6px;border:1px solid #ddd;text-align:center;">${quote.isTaxExempt ? 'No' : (r.taxable ? 'Yes' : 'No')}</td><td style="padding:6px;border:1px solid #ddd;text-align:center;">${r.qty}</td><td style="padding:6px;border:1px solid #ddd;text-align:right;">$${Number(r.unitPrice).toFixed(2)}</td><td style="padding:6px;border:1px solid #ddd;text-align:right;">$${(r.qty * r.unitPrice).toFixed(2)}</td></tr>`).join('')}</tbody>
+                        </table>
+                        <div style="text-align:right;font-size:13px;margin-bottom:20px;">
+                          <p style="margin:4px 0;">Subtotal: <strong>$${quote.computed.subtotal.toFixed(2)}</strong></p>
+                          <p style="margin:4px 0;">Tax: <strong>$${quote.computed.taxDue.toFixed(2)}</strong></p>
+                          ${quote.computed.ccFee > 0 ? `<p style="margin:4px 0;">Card Fee (3%): <strong>$${quote.computed.ccFee.toFixed(2)}</strong></p>` : ''}
+                          <p style="margin:4px 0;font-size:15px;">TOTAL: <strong>$${quote.computed.total.toFixed(2)}</strong></p>
+                        </div>
                         <p style="font-size:16px;line-height:1.6;">If you have any questions or would like to proceed, please email us at <strong><a href="mailto:materialworx2@gmail.com">materialworx2@gmail.com</a></strong>.</p>
                         <div style="text-align:center;margin:30px 0;">
                             <a href="${process.env.SERVER_URL || 'https://www.trafficbarriersolutions.com'}/api/quotes/${quote._id}/approve"
@@ -246,6 +280,23 @@ const submitInvoice = async (req, res) => {
                     <div style="background:#fff;padding:30px;">
                         <h2 style="color:#17365D;margin-top:0;">Dear ${customer},</h2>
                         <p style="font-size:16px;line-height:1.6;">Please see the attached invoice <strong>#${invoiceNumber}</strong> for your project.</p>
+                        <table style="width:100%;border-collapse:collapse;font-size:13px;margin:20px 0;">
+                          <thead><tr style="background:#17365D;color:#fff;">
+                            <th style="padding:8px;text-align:left;">Item</th>
+                            <th style="padding:8px;text-align:left;">Notes</th>
+                            <th style="padding:8px;text-align:center;">Tax?</th>
+                            <th style="padding:8px;text-align:center;">Qty</th>
+                            <th style="padding:8px;text-align:right;">Per Unit</th>
+                            <th style="padding:8px;text-align:right;">Total</th>
+                          </tr></thead>
+                          <tbody>${body.rows.map(r => `<tr><td style="padding:6px;border:1px solid #ddd;">${r.item}</td><td style="padding:6px;border:1px solid #ddd;">${r.description}</td><td style="padding:6px;border:1px solid #ddd;text-align:center;">${isTaxExempt ? 'No' : (r.taxable ? 'Yes' : 'No')}</td><td style="padding:6px;border:1px solid #ddd;text-align:center;">${r.qty}</td><td style="padding:6px;border:1px solid #ddd;text-align:right;">$${Number(r.unitPrice).toFixed(2)}</td><td style="padding:6px;border:1px solid #ddd;text-align:right;">$${(r.qty * r.unitPrice).toFixed(2)}</td></tr>`).join('')}</tbody>
+                        </table>
+                        <div style="text-align:right;font-size:13px;margin-bottom:20px;">
+                          <p style="margin:4px 0;">Subtotal: <strong>$${computed.subtotal.toFixed(2)}</strong></p>
+                          <p style="margin:4px 0;">Tax: <strong>$${computed.taxDue.toFixed(2)}</strong></p>
+                          ${computed.ccFee > 0 ? `<p style="margin:4px 0;">Card Fee (3%): <strong>$${computed.ccFee.toFixed(2)}</strong></p>` : ''}
+                          <p style="margin:4px 0;font-size:15px;">TOTAL: <strong>$${computed.total.toFixed(2)}</strong></p>
+                        </div>
                         <p style="font-size:16px;line-height:1.6;">If you have any questions, please email us at <strong><a href="mailto:materialworx2@gmail.com">materialworx2@gmail.com</a></strong>.</p>
                         <div style="margin-top:30px;padding-top:20px;border-top:1px solid #ddd;font-size:14px;color:#666;">
                             <p style="margin:5px 0;"><strong>Bryson C Davis</strong></p>
